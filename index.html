@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc"><title>MBG License Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="loginView" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">M</div><p class="eyebrow">ADMIN CONSOLE</p><h1>MBG License Manager</h1>
+      <p class="muted">Masuk untuk mengelola lisensi MBG AI.</p>
+      <form id="loginForm"><label>Email Super Admin</label><input id="email" type="email" autocomplete="username" required placeholder="admin@email.com"><label>Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Password"><button class="primary full" type="submit">Masuk</button></form>
+      <p id="loginError" class="error"></p><p class="tiny muted">Akses dibatasi untuk akun yang terdaftar sebagai Super Admin.</p>
+    </section>
+  </main>
+  <div id="appView" class="app hidden">
+    <aside class="sidebar"><div class="brand"><div class="brand-mark small">M</div><div><b>MBG License</b><small>MANAGER</small></div></div>
+      <nav><button class="nav active" data-page="overview">▦ <span>Dashboard</span></button><button class="nav" data-page="licenses">⌑ <span>Lisensi</span></button><button class="nav" data-page="devices">▣ <span>Perangkat</span></button><button class="nav" data-page="activity">◷ <span>Aktivitas</span></button></nav>
+      <div class="side-bottom"><span class="online-dot"></span> Terhubung ke Supabase</div>
+    </aside>
+    <section class="main"><header><div><p class="eyebrow">MBG AI / ADMIN</p><h2 id="pageTitle">Dashboard</h2></div><div class="userbox"><span id="adminEmail"></span><button id="logoutBtn" class="quiet">Keluar</button></div></header>
+      <div id="notice" class="notice hidden"></div>
+      <section id="overviewPage" class="page">
+        <div class="welcome"><div><h3>Ringkasan lisensi</h3><p>Kelola penerbitan dan penggunaan lisensi MBG AI.</p></div><button class="primary" id="quickGenerate">＋ Generate Lisensi</button></div>
+        <div class="stats"><article class="stat"><span>Total Lisensi</span><strong id="totalLicenses">—</strong><small>Semua data lisensi</small></article><article class="stat"><span>Lisensi Aktif</span><strong id="activeLicenses">—</strong><small>Status active</small></article><article class="stat"><span>Perangkat Terdaftar</span><strong id="totalDevices">—</strong><small>Data perangkat</small></article><article class="stat"><span>Perlu Perhatian</span><strong id="revokedLicenses">—</strong><small>Revoked / nonaktif</small></article></div>
+        <div class="panel"><div class="panel-head"><div><h3>Lisensi terbaru</h3><p>Data yang baru diterbitkan atau diaktifkan.</p></div><button class="quiet" data-goto="licenses">Lihat semua →</button></div><div class="table-wrap"><table><thead><tr><th>ID</th><th>Status</th><th>Masa berlaku</th><th>Perangkat maks.</th><th>Kedaluwarsa</th></tr></thead><tbody id="recentRows"><tr><td colspan="5" class="empty">Memuat data…</td></tr></tbody></table></div></div>
+      </section>
+      <section id="licensesPage" class="page hidden"><div class="toolbar"><div><h3>License Management</h3><p>Daftar lisensi yang tersimpan di Supabase.</p></div><button class="primary" id="generateBtn">＋ Generate Lisensi</button></div><div class="panel"><div class="filter-row"><input id="licenseSearch" placeholder="Cari ID lisensi / status…"><button class="quiet" id="refreshLicenses">↻ Refresh</button></div><div class="table-wrap"><table><thead><tr><th>License ID</th><th>Status</th><th>Durasi</th><th>Maks. perangkat</th><th>Diaktifkan</th><th>Kedaluwarsa</th></tr></thead><tbody id="licenseRows"><tr><td colspan="6" class="empty">Memuat data…</td></tr></tbody></table></div></div></section>
+      <section id="devicesPage" class="page hidden"><div class="toolbar"><div><h3>Device Management</h3><p>Perangkat yang pernah mengaktifkan lisensi.</p></div><button class="quiet" id="refreshDevices">↻ Refresh</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Device ID</th><th>License ID</th><th>Nama perangkat</th><th>Status</th><th>Validasi terakhir</th><th>Lease berakhir</th></tr></thead><tbody id="deviceRows"><tr><td colspan="6" class="empty">Memuat data…</td></tr></tbody></table></div></div></section>
+      <section id="activityPage" class="page hidden"><div class="toolbar"><div><h3>License Activity</h3><p>Riwayat aktivasi dan validasi lisensi.</p></div><button class="quiet" id="refreshEvents">↻ Refresh</button></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Jenis aktivitas</th><th>License ID</th><th>Device ID</th><th>Detail</th></tr></thead><tbody id="eventRows"><tr><td colspan="5" class="empty">Memuat data…</td></tr></tbody></table></div></div></section>
+    </section>
+  </div>
+  <dialog id="generateDialog"><form id="generateForm" method="dialog"><div class="dialog-head"><div><p class="eyebrow">LICENSE GENERATOR</p><h3>Generate lisensi baru</h3></div><button type="button" class="close" id="closeDialog">×</button></div><label>Jumlah kode</label><select id="quantity"><option>1</option><option>5</option><option>10</option><option>25</option><option>50</option><option>100</option></select><label>Masa berlaku</label><select id="duration"><option value="365">1 tahun (365 hari)</option><option value="180">6 bulan (180 hari)</option><option value="90">3 bulan (90 hari)</option><option value="30">30 hari</option></select><label>Maksimal perangkat per lisensi</label><input id="maxDevices" type="number" min="1" max="1" value="1" readonly><p class="hint">Kode dibuat secara acak. Kode asli hanya ditampilkan saat proses generate.</p><button class="primary full" type="submit" id="submitGenerate">Generate Kode</button></form></dialog>
+  <dialog id="resultDialog"><div class="dialog-head"><div><p class="eyebrow">GENERATE BERHASIL</p><h3>Kode lisensi baru</h3></div><button class="close" id="closeResult">×</button></div><p class="muted">Salin dan simpan kode ini. Demi keamanan, kode asli tidak dapat dilihat kembali.</p><div id="generatedCodes" class="codes"></div><div class="dialog-actions"><button class="quiet" id="copyCodes">Salin semua</button><button class="primary" id="doneCodes">Selesai</button></div></dialog>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
